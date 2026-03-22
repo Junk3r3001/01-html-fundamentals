@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wandering Photographer</title>
+    <link rel="stylesheet" href="css/style3.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Accessibility Toolbar -->
+    <div class="a11y-bar" role="toolbar" aria-label="Accessibility options">
+        <span class="a11y-label">Accessibility:</span>
+
+        <button class="a11y-btn" id="ttsToggle" onclick="toggleTTS()" aria-pressed="false" title="Text to Speech">
+            🔊 <span>Read Aloud</span>
+        </button>
+
+        <button class="a11y-btn" id="stopTTS" onclick="stopTTS()" aria-label="Stop reading" title="Stop">
+            ⏹ <span>Stop</span>
+        </button>
+
+        <button class="a11y-btn" onclick="increaseFontSize()" aria-label="Increase font size" title="Bigger text">
+            A+ <span>Larger</span>
+        </button>
+
+        <button class="a11y-btn" onclick="decreaseFontSize()" aria-label="Decrease font size" title="Smaller text">
+            A- <span>Smaller</span>
+        </button>
+
+        <button class="a11y-btn" id="contrastBtn" onclick="toggleContrast()" aria-pressed="false" title="High contrast">
+            ◑ <span>Contrast</span>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header" role="banner">
+        <div class="header-inner">
+            <div class="header-icon" aria-hidden="true">
+                ✦
+                <img src="images/TheDivider.png" alt="" class="divider-img">
+            </div>
+            <h1 class="site-title">The Wandering Photographer</h1>
+            <p class="site-tagline">Capturing the world, one frame at a time</p>
+            <nav class="header-nav" role="navigation" aria-label="Main navigation">
+                <a href="#">Home</a>
+                <a href="#" class="active">Blog</a>
+                <a href="#">About Me</a>
+            </nav>
+        </div>
+
+        <!-- Cart -->
+        <div class="cart-area" role="complementary" aria-label="Shopping basket">
+            <button class="cart-btn" onclick="toggleCart()" aria-label="View basket" id="cartBtn">
+                <img src="images/shopping.svg" alt="" class="cart-icon-img" aria-hidden="true">
+                <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Cart Drawer -->
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping basket" role="dialog" aria-modal="true" hidden>
+        <div class="cart-drawer-header">
+            <h2>Your Basket</h2>
+            <button onclick="toggleCart()" aria-label="Close basket">✕</button>
+        </div>
+        <ul class="cart-list" id="cartList" aria-live="polite">
+            <li class="cart-empty">Your basket is empty.</li>
+        </ul>
+        <div class="cart-total" id="cartTotal"></div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="container" id="main-content" role="main">
+
+        <h2 class="section-title">Latest Stories</h2>
+
+        <!-- Post 1 -->
+        <article class="post" tabindex="0" aria-label="Photo from Greenland coast">
+            <div class="post-img-wrap">
+                <img src="images/OceanPhoto.jpg" alt="Ocean coastline in Greenland with cold blue waters and rocky shores" loading="lazy">
+                <div class="post-overlay">
+                    <span class="post-tag">Greenland</span>
+                </div>
+            </div>
+            <div class="post-body">
+                <p class="caption">
+                    This was from a fabulous trip to the coast of Greenland with my family. The water was lovely — but very cold!
+                </p>
+                <div class="post-footer">
+                    <span class="post-price">£12.00</span>
+                    <button class="btn-add" onclick="addToCart('Greenland Coast', '£12.00', this)" aria-label="Add Greenland coast photo to basket">
+                        Add to Basket
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="post" tabindex="0" aria-label="Photo of Golden Gate Bridge">
+            <div class="post-img-wrap">
+                <img src="images/BridgePhoto.jpg" alt="Golden Gate Bridge in San Francisco on a clear day" loading="lazy">
+                <div class="post-overlay">
+                    <span class="post-tag">San Francisco</span>
+                </div>
+            </div>
+            <div class="post-body">
+                <p class="caption">
+                    A picture of the iconic Golden Gate Bridge in San Francisco. An engineering marvel and a photographer's dream.
+                </p>
+                <div class="post-footer">
+                    <span class="post-price">£15.00</span>
+                    <button class="btn-add" onclick="addToCart('Golden Gate Bridge', '£15.00', this)" aria-label="Add Golden Gate Bridge photo to basket">
+                        Add to Basket
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="post" tabindex="0" aria-label="Photo of Greenland river valley">
+            <div class="post-img-wrap">
+                <img src="images/ValleyPhoto.jpg" alt="Wide river valley in Greenland carved by an ancient glacier" loading="lazy">
+                <div class="post-overlay">
+                    <span class="post-tag">Greenland</span>
+                </div>
+            </div>
+            <div class="post-body">
+                <p class="caption">
+                    Another great photo from Greenland. A river valley shaped by a glacier that's long since retreated — nature's own sculptor.
+                </p>
+                <div class="post-footer">
+                    <span class="post-price">£12.00</span>
+                    <button class="btn-add" onclick="addToCart('Greenland Valley', '£12.00', this)" aria-label="Add Greenland valley photo to basket">
+                        Add to Basket
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Post 4 -->
+        <article class="post" tabindex="0" aria-label="Photo of a waterfall">
+            <div class="post-img-wrap">
+                <img src="images/WaterfallPhoto.jpg" alt="A cascading waterfall surrounded by lush greenery" loading="lazy">
+                <div class="post-overlay">
+                    <span class="post-tag">Waterfall</span>
+                </div>
+            </div>
+            <div class="post-body">
+                <p class="caption">
+                    The waterfall made such a lovely sound. I could have fallen asleep listening to it for hours.
+                </p>
+                <div class="post-footer">
+                    <span class="post-price">£10.00</span>
+                    <button class="btn-add" onclick="addToCart('Waterfall', '£10.00', this)" aria-label="Add waterfall photo to basket">
+                        Add to Basket
+                    </button>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <p class="footer-copy">© 2024 The Wandering Photographer. All rights reserved.</p>
+        <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="#">Home</a>
+            <a href="#">Blog</a>
+            <a href="#">About Me</a>
+        </nav>
+    </footer>
+
+    <!-- Skip to main content (accessibility) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <script>
+        /* ── Cart ── */
+        let cart = [];
+
+        function addToCart(name, price, btn) {
+            cart.push({ name, price });
+            updateCartUI();
+            btn.textContent = '✓ Added';
+            btn.classList.add('added');
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.textContent = 'Add to Basket';
+                btn.classList.remove('added');
+                btn.disabled = false;
+            }, 2000);
+        }
+
+        function updateCartUI() {
+            const count = document.getElementById('cartCount');
+            const list = document.getElementById('cartList');
+            const total = document.getElementById('cartTotal');
+            count.textContent = cart.length;
+
+            if (cart.length === 0) {
+                list.innerHTML = '<li class="cart-empty">Your basket is empty.</li>';
+                total.textContent = '';
+                return;
+            }
+            list.innerHTML = cart.map((item, i) =>
+                `<li>${item.name} <span>${item.price}</span>
+                 <button onclick="removeFromCart(${i})" aria-label="Remove ${item.name}">✕</button></li>`
+            ).join('');
+            total.textContent = `Total: ${cart.length} item${cart.length > 1 ? 's' : ''}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cartDrawer');
+            const isHidden = drawer.hidden;
+            drawer.hidden = !isHidden;
+            if (!isHidden) return;
+            drawer.focus();
+        }
+
+        /* ── Accessibility ── */
+        let ttsActive = false;
+        let currentUtterance = null;
+
+        function toggleTTS() {
+            const btn = document.getElementById('ttsToggle');
+            ttsActive = !ttsActive;
+            btn.setAttribute('aria-pressed', ttsActive);
+            btn.querySelector('span').textContent = ttsActive ? 'Reading On' : 'Read Aloud';
+
+            if (ttsActive) {
+                readPageContent();
+            } else {
+                stopTTS();
+            }
+        }
+
+        function readPageContent() {
+            if (!('speechSynthesis' in window)) {
+                alert('Sorry, text-to-speech is not supported in your browser.');
+                return;
+            }
+            stopTTS();
+            const captions = document.querySelectorAll('.caption');
+            let text = 'Welcome to The Wandering Photographer blog. ';
+            captions.forEach((el, i) => {
+                text += `Photo ${i + 1}: ${el.textContent.trim()} `;
+            });
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            currentUtterance.rate = 0.95;
+            currentUtterance.onend = () => {
+                ttsActive = false;
+                document.getElementById('ttsToggle').setAttribute('aria-pressed', false);
+                document.getElementById('ttsToggle').querySelector('span').textContent = 'Read Aloud';
+            };
+            window.speechSynthesis.speak(currentUtterance);
+        }
+
+        function stopTTS() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            ttsActive = false;
+            const btn = document.getElementById('ttsToggle');
+            btn.setAttribute('aria-pressed', false);
+            btn.querySelector('span').textContent = 'Read Aloud';
+        }
+
+        let fontSize = 16;
+        function increaseFontSize() {
+            fontSize = Math.min(fontSize + 2, 26);
+            document.body.style.fontSize = fontSize + 'px';
+        }
+        function decreaseFontSize() {
+            fontSize = Math.max(fontSize - 2, 12);
+            document.body.style.fontSize = fontSize + 'px';
+        }
+
+        let highContrast = false;
+        function toggleContrast() {
+            highContrast = !highContrast;
+            document.body.classList.toggle('high-contrast', highContrast);
+            document.getElementById('contrastBtn').setAttribute('aria-pressed', highContrast);
+        }
+
+        /* Post hover — read caption aloud on click if TTS is on */
+        document.querySelectorAll('.post').forEach(post => {
+            post.addEventListener('click', function (e) {
+                if (!ttsActive || e.target.tagName === 'BUTTON') return;
+                const caption = this.querySelector('.caption').textContent.trim();
+                stopTTS();
+                currentUtterance = new SpeechSynthesisUtterance(caption);
+                window.speechSynthesis.speak(currentUtterance);
+            });
+        });
+    </script>
+
+</body>
+</html>

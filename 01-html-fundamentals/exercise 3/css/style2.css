@@ -1,0 +1,72 @@
+/* Page Style */
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background-color: #d9d9d9;
+}
+
+/* Title */
+h1 {
+    text-align: center;
+    font-size: 50px;
+    margin-top: 20px;
+}
+
+/* Navigation */
+nav {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+nav a {
+    margin: 0 10px;
+    color: blue;
+    text-decoration: underline;
+}
+
+/* Top Section Layout */
+.top-section {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Text */
+.text {
+    width: 60%;
+    font-size: 16px;
+    text-align: justify;
+}
+
+/* Side Image */
+.side-image img {
+    width: 320px;
+    border: 3px solid black;
+    position: relative;
+    top: 3px;
+}
+
+/* Video + Image Row */
+.media-row {
+    display: flex;
+}
+
+.media-row video {
+    width: 71%;
+}
+
+.media-row img {
+    width: 29%;
+}
+
+/* Gallery Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
